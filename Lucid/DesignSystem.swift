@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Driftly uses stock macOS controls throughout; this file only holds the few
+/// Lucid uses stock macOS controls throughout; this file only holds the few
 /// layout helpers that System Settings itself uses (icon tiles, fitted forms).
 enum Metrics {
     static let width: CGFloat = 340
@@ -102,16 +102,5 @@ struct FooterButton: View {
         .buttonStyle(.borderless)
         .help(label)
         .accessibilityLabel(label)
-    }
-}
-
-struct AppIcon: View {
-    let bundleID: String
-    var body: some View {
-        if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
-            Image(nsImage: NSWorkspace.shared.icon(forFile: url.path)).resizable().frame(width: 20, height: 20)
-        } else {
-            Image(systemName: "app.dashed").frame(width: 20, height: 20)
-        }
     }
 }

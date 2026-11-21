@@ -31,7 +31,7 @@ enum Onboarding {
     }
 }
 
-/// First-run welcome: what Driftly does, the two permissions, and where to find it.
+/// First-run welcome: what Lucid does, its one permission, and where to find it.
 struct OnboardingPage: View {
     @EnvironmentObject var state: AppState
     let done: () -> Void
@@ -43,9 +43,9 @@ struct OnboardingPage: View {
                     .resizable()
                     .frame(width: 64, height: 64)
                     .accessibilityHidden(true)
-                Text("Welcome to Driftly")
+                Text("Welcome to Lucid")
                     .font(.title3.weight(.semibold))
-                Text("Awake keeps your Mac from sleeping. Drift keeps your status active by gently moving the cursor.")
+                Text("One switch keeps your Mac awake and your status active in Teams, Slack and other chat apps while you're away.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -56,26 +56,24 @@ struct OnboardingPage: View {
 
             FittedForm(topEdge: 6) {
                 Section {
-                    PermissionRow(title: "Accessibility", detail: "Needed for Drift.",
-                                  granted: state.canPost, pane: .accessibility)
-                    PermissionRow(title: "Input Monitoring", detail: "Optional. Pauses while you type.",
-                                  granted: state.canListen, pane: .inputMonitoring)
+                    PermissionRow(title: "Accessibility", detail: "Lets Lucid keep your chat status active. Your cursor never moves.",
+                                  granted: state.canPost)
                 } header: {
                     Text("Permissions")
                 } footer: {
-                    Text("Turn Driftly on in each list. If it doesn't update here, quit and reopen Driftly.")
+                    Text("Turn Lucid on in the list. If it doesn't update here, quit and reopen Lucid.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
 
                 Section {
                     LabeledContent {
-                        Image(systemName: state.config.menuIcon.active)
+                        Image(systemName: "moon.fill")
                             .imageScale(.large)
                             .foregroundStyle(.secondary)
                     } label: {
                         Text("Lives in the menu bar")
-                        Text("Click its icon, or press \(state.config.awake.shortcut.display) for Awake and \(state.config.drift.shortcut.display) for Drift.")
+                        Text("Click the moon, or press \(state.config.shortcut.display) to turn it on or off.")
                     }
                 }
             }

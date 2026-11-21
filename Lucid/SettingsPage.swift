@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Settings, inside the same menu-bar panel, laid out like System Settings.
+/// What you set once and rarely change, in the same panel, laid out like System Settings.
 struct SettingsPage: View {
     @EnvironmentObject var state: AppState
     let back: () -> Void
@@ -11,50 +11,26 @@ struct SettingsPage: View {
             PageHeader(title: "Settings", back: back)
 
             FittedForm(topEdge: 4) {
-                Section("Menu Bar") {
-                    Picker("Icon", selection: $state.config.menuIcon) {
-                        ForEach(MenuIcon.allCases) { icon in
-                            Label(icon.title, systemImage: icon.active).tag(icon)
-                        }
-                    }
-                    Picker("Icon lights up for", selection: $state.config.iconFor) {
-                        Text("Awake or Drift").tag(IconSource.either)
-                        Divider()
-                        Text("Awake").tag(IconSource.awake)
-                        Text("Drift").tag(IconSource.drift)
-                    }
-                    Toggle("Dim icon when off", isOn: $state.config.dimWhenIdle)
-                }
-
                 Section("General") {
-                    Toggle(isOn: $state.config.launchAtLogin) {
-                        Text("Open at login")
-                        Text("Turns back on what was on when you quit.")
+                    Toggle("Open at login", isOn: $state.config.launchAtLogin)
+                    LabeledContent("Shortcut") {
+                        ShortcutRecorder(shortcut: $state.config.shortcut, defaultShortcut: .lucidDefault)
                     }
                 }
-
-                Section("Statistics") {
-                    LabeledContent("Awake today") {
-                        Text("\(Summary.total(state.statsSnapshot.awakeToday)) · week \(Summary.total(state.statsSnapshot.awakeWeek))")
-                    }
-                    LabeledContent("Drift today") {
-                        Text("\(Summary.total(state.statsSnapshot.driftToday)) · week \(Summary.total(state.statsSnapshot.driftWeek))")
-                    }
-                }
-                .contextMenu { Button("Reset Statistics", role: .destructive) { state.resetStats() } }
 
                 Section {
-                    PermissionRow(title: "Accessibility", detail: "Drift and screen lock.",
-                                  granted: state.canPost, pane: .accessibility)
-                    PermissionRow(title: "Input Monitoring", detail: "Notices when you're typing.",
-                                  granted: state.canListen, pane: .inputMonitoring)
+                    PermissionRow(title: "Accessibility", detail: "Lets Lucid keep your chat status active.",
+                                  granted: state.canPost)
                 } header: {
                     Text("Permissions")
                 } footer: {
-                    Text("Driftly \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity)
+                    VStack(spacing: 6) {
+                        Text("Lucid turns off by itself at \(AppState.batteryFloor)% battery.")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text("Lucid \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 }
             }
         }
@@ -102,13 +78,8 @@ struct ShortcutRecorder: View {
 }
 
 enum Permissions {
-    enum Pane: String {
-        case accessibility = "Privacy_Accessibility"
-        case inputMonitoring = "Privacy_ListenEvent"
-    }
-
-    static func open(_ pane: Pane) {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane.rawValue)") {
+    static func openAccessibility() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
             NSWorkspace.shared.open(url)
         }
     }
@@ -118,7 +89,6 @@ struct PermissionRow: View {
     let title: String
     let detail: String
     let granted: Bool
-    let pane: Permissions.Pane
 
     var body: some View {
         LabeledContent {
@@ -129,7 +99,7 @@ struct PermissionRow: View {
             } else {
                 Button("Allow…") {
                     InputPoster.requestAccess()
-                    Permissions.open(pane)
+                    Permissions.openAccessibility()
                 }
                 .help("Opens Privacy & Security in System Settings")
             }

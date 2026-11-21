@@ -7,11 +7,11 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		D1F700000000000000000001 /* Driftly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Driftly.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1F700000000000000000001 /* Lucid.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lucid.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		D1F700000000000000000002 /* Driftly */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Driftly; sourceTree = "<group>"; };
+		D1F700000000000000000002 /* Lucid */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Lucid; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -28,7 +28,7 @@
 		D1F700000000000000000004 = {
 			isa = PBXGroup;
 			children = (
-				D1F700000000000000000002 /* Driftly */,
+				D1F700000000000000000002 /* Lucid */,
 				D1F700000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -36,7 +36,7 @@
 		D1F700000000000000000005 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D1F700000000000000000001 /* Driftly.app */,
+				D1F700000000000000000001 /* Lucid.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -44,9 +44,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		D1F700000000000000000006 /* Driftly */ = {
+		D1F700000000000000000006 /* Lucid */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D1F700000000000000000007 /* Build configuration list for PBXNativeTarget "Driftly" */;
+			buildConfigurationList = D1F700000000000000000007 /* Build configuration list for PBXNativeTarget "Lucid" */;
 			buildPhases = (
 				D1F700000000000000000008 /* Sources */,
 				D1F700000000000000000003 /* Frameworks */,
@@ -57,13 +57,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				D1F700000000000000000002 /* Driftly */,
+				D1F700000000000000000002 /* Lucid */,
 			);
-			name = Driftly;
+			name = Lucid;
 			packageProductDependencies = (
 			);
-			productName = Driftly;
-			productReference = D1F700000000000000000001 /* Driftly.app */;
+			productName = Lucid;
+			productReference = D1F700000000000000000001 /* Lucid.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -81,7 +81,7 @@
 					};
 				};
 			};
-			buildConfigurationList = D1F70000000000000000000B /* Build configuration list for PBXProject "Driftly" */;
+			buildConfigurationList = D1F70000000000000000000B /* Build configuration list for PBXProject "Lucid" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -95,7 +95,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				D1F700000000000000000006 /* Driftly */,
+				D1F700000000000000000006 /* Lucid */,
 			);
 		};
 /* End PBXProject section */
@@ -162,24 +162,20 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Driftly/Driftly.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Driftly;
+				INFOPLIST_KEY_CFBundleDisplayName = Lucid;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Driftly checks which Bluetooth devices are connected, for device triggers.";
-				INFOPLIST_KEY_NSLocationUsageDescription = "Driftly reads the Wi-Fi network name, for network triggers. Your location isn't used.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Driftly reads the Wi-Fi network name, for network triggers. Your location isn't used.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 3.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yahyakhamaisi.driftly;
+				MARKETING_VERSION = 4.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yahyakhamaisi.lucid;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -190,24 +186,20 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Driftly/Driftly.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Driftly;
+				INFOPLIST_KEY_CFBundleDisplayName = Lucid;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Driftly checks which Bluetooth devices are connected, for device triggers.";
-				INFOPLIST_KEY_NSLocationUsageDescription = "Driftly reads the Wi-Fi network name, for network triggers. Your location isn't used.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Driftly reads the Wi-Fi network name, for network triggers. Your location isn't used.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 3.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yahyakhamaisi.driftly;
+				MARKETING_VERSION = 4.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yahyakhamaisi.lucid;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -217,7 +209,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		D1F700000000000000000007 /* Build configuration list for PBXNativeTarget "Driftly" */ = {
+		D1F700000000000000000007 /* Build configuration list for PBXNativeTarget "Lucid" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D1F70000000000000000000E /* Debug */,
@@ -226,7 +218,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D1F70000000000000000000B /* Build configuration list for PBXProject "Driftly" */ = {
+		D1F70000000000000000000B /* Build configuration list for PBXProject "Lucid" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D1F70000000000000000000C /* Debug */,
