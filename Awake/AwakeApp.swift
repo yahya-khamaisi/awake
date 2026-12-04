@@ -1,9 +1,9 @@
 import AppKit
 import SwiftUI
 
-/// Open Awake lives entirely in one menu-bar panel: no Dock icon, no windows.
+/// Awake lives entirely in one menu-bar panel: no Dock icon, no windows.
 @main
-struct OpenAwakeApp: App {
+struct AwakeApp: App {
     @StateObject private var state = AppState.shared
 
     init() {
@@ -19,7 +19,7 @@ struct OpenAwakeApp: App {
         } label: {
             Image(systemName: state.isOn ? "cup.and.saucer.fill" : "cup.and.saucer")
                 .opacity(state.isOn ? 1 : 0.5)
-                .accessibilityLabel(state.isOn ? "Open Awake, on" : "Open Awake, off")
+                .accessibilityLabel(state.isOn ? "Awake, on" : "Awake, off")
         }
         .menuBarExtraStyle(.window)
     }
@@ -47,7 +47,7 @@ enum DesignPreview {
             if args.contains("light") { NSApp.appearance = NSAppearance(named: .aqua) }
             for page in pages {
                 let panel = GlassPanel(rootView: PanelView(initialPage: page).environmentObject(AppState.shared))
-                panel.title = "Open Awake \(page)"
+                panel.title = "Awake \(page)"
                 panel.hasShadow = false   // keep captures to exactly what the app draws
                 panel.showUnderMenuBar()
             }

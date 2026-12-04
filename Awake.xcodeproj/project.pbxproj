@@ -7,11 +7,11 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		D1F700000000000000000001 /* OpenAwake.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Open Awake.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1F700000000000000000001 /* Awake.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Awake.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		D1F700000000000000000002 /* OpenAwake */ = {isa = PBXFileSystemSynchronizedRootGroup; path = OpenAwake; sourceTree = "<group>"; };
+		D1F700000000000000000002 /* Awake */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Awake; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -28,7 +28,7 @@
 		D1F700000000000000000004 = {
 			isa = PBXGroup;
 			children = (
-				D1F700000000000000000002 /* OpenAwake */,
+				D1F700000000000000000002 /* Awake */,
 				D1F700000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -36,7 +36,7 @@
 		D1F700000000000000000005 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D1F700000000000000000001 /* OpenAwake.app */,
+				D1F700000000000000000001 /* Awake.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -44,9 +44,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		D1F700000000000000000006 /* OpenAwake */ = {
+		D1F700000000000000000006 /* Awake */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D1F700000000000000000007 /* Build configuration list for PBXNativeTarget "OpenAwake" */;
+			buildConfigurationList = D1F700000000000000000007 /* Build configuration list for PBXNativeTarget "Awake" */;
 			buildPhases = (
 				D1F700000000000000000008 /* Sources */,
 				D1F700000000000000000003 /* Frameworks */,
@@ -57,13 +57,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				D1F700000000000000000002 /* OpenAwake */,
+				D1F700000000000000000002 /* Awake */,
 			);
-			name = OpenAwake;
+			name = Awake;
 			packageProductDependencies = (
 			);
-			productName = OpenAwake;
-			productReference = D1F700000000000000000001 /* OpenAwake.app */;
+			productName = Awake;
+			productReference = D1F700000000000000000001 /* Awake.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -81,7 +81,7 @@
 					};
 				};
 			};
-			buildConfigurationList = D1F70000000000000000000B /* Build configuration list for PBXProject "OpenAwake" */;
+			buildConfigurationList = D1F70000000000000000000B /* Build configuration list for PBXProject "Awake" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -95,7 +95,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				D1F700000000000000000006 /* OpenAwake */,
+				D1F700000000000000000006 /* Awake */,
 			);
 		};
 /* End PBXProject section */
@@ -167,7 +167,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Open Awake";
+				INFOPLIST_KEY_CFBundleDisplayName = "Awake";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -175,8 +175,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yahyakhamaisi.openawake;
-				PRODUCT_NAME = "Open Awake";
+				PRODUCT_BUNDLE_IDENTIFIER = com.yahyakhamaisi.awake;
+				PRODUCT_NAME = "Awake";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -191,7 +191,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Open Awake";
+				INFOPLIST_KEY_CFBundleDisplayName = "Awake";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -199,8 +199,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yahyakhamaisi.openawake;
-				PRODUCT_NAME = "Open Awake";
+				PRODUCT_BUNDLE_IDENTIFIER = com.yahyakhamaisi.awake;
+				PRODUCT_NAME = "Awake";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -209,7 +209,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		D1F700000000000000000007 /* Build configuration list for PBXNativeTarget "OpenAwake" */ = {
+		D1F700000000000000000007 /* Build configuration list for PBXNativeTarget "Awake" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D1F70000000000000000000E /* Debug */,
@@ -218,7 +218,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D1F70000000000000000000B /* Build configuration list for PBXProject "OpenAwake" */ = {
+		D1F70000000000000000000B /* Build configuration list for PBXProject "Awake" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D1F70000000000000000000C /* Debug */,

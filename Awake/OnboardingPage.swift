@@ -43,7 +43,7 @@ struct OnboardingPage: View {
                     .resizable()
                     .frame(width: 56, height: 56)
                     .accessibilityHidden(true)
-                Text("Open Awake").font(.system(size: 15, weight: .semibold))
+                Text("Awake").font(.system(size: 15, weight: .semibold))
                 Text("Keeps your Mac awake and you active.")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)

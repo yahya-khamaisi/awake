@@ -59,14 +59,14 @@ struct MainPage: View {
 
     var body: some View {
         PageScroll {
-            PanelTitle(text: "Open Awake")
+            PanelTitle(text: "Awake")
             AwakeModule()
             ScheduleModule()
             HStack(spacing: 2) {
                 Spacer()
                 FooterButton(symbol: "gearshape", label: "Settings", action: openSettings)
                     .keyboardShortcut(",", modifiers: .command)
-                FooterButton(symbol: "power", label: "Quit Open Awake") { NSApp.terminate(nil) }
+                FooterButton(symbol: "power", label: "Quit Awake") { NSApp.terminate(nil) }
                     .keyboardShortcut("q", modifiers: .command)
             }
             .frame(height: 30)

@@ -51,7 +51,7 @@ final class SystemPauses {
     }
 }
 
-/// Keeps the Mac and its display from idle sleep while Open Awake is on.
+/// Keeps the Mac and its display from idle sleep while Awake is on.
 final class PowerAssertion {
     private var systemID: IOPMAssertionID?
     private var displayID: IOPMAssertionID?
@@ -65,7 +65,7 @@ final class PowerAssertion {
         if on, id == nil {
             var new: IOPMAssertionID = 0
             if IOPMAssertionCreateWithName(type as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                                           "Open Awake" as CFString, &new) == kIOReturnSuccess {
+                                           "Awake" as CFString, &new) == kIOReturnSuccess {
                 id = new
             }
         } else if !on, let current = id {

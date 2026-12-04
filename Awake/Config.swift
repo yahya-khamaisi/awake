@@ -16,7 +16,7 @@ struct Config: Codable, Equatable {
 
     var shortcut = Shortcut.appDefault
     var launchAtLogin = false
-    /// On by hand when Open Awake quit; restored at launch.
+    /// On by hand when Awake quit; restored at launch.
     var wasOn = false
 
     /// Seconds without real input before a nudge, and between nudges. Chat apps mark you

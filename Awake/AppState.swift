@@ -2,7 +2,7 @@ import AppKit
 import ServiceManagement
 import UserNotifications
 
-/// The controller. Open Awake is one switch: while it's on, the Mac and its display stay awake and
+/// The controller. Awake is one switch: while it's on, the Mac and its display stay awake and
 /// chat apps see you as active. It's turned on by hand (until turned off) or by the schedule.
 @MainActor
 final class AppState: ObservableObject {
@@ -79,7 +79,7 @@ final class AppState: ObservableObject {
         // Off by hand or for safety inside a schedule window holds the schedule off until it ends.
         if reason != .schedule, config.scheduleEnabled { suppressedUntil = config.schedule.currentWindowEnd(Date()) }
         if reason == .battery {
-            Notifier.post("Open Awake turned off", "Your battery is at \(Self.batteryFloor)% or less, so your Mac can sleep again.")
+            Notifier.post("Awake turned off", "Your battery is at \(Self.batteryFloor)% or less, so your Mac can sleep again.")
         }
         tick()
     }
