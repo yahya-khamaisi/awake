@@ -9,21 +9,16 @@ struct ClockTime: Codable, Equatable, Hashable {
 
 /// Everything the user can configure. Persisted as JSON in UserDefaults.
 struct Config: Codable, Equatable {
-    /// How long Lucid stays on when turned on by hand, in minutes; 0 means until turned off.
-    var duration = 0
-
     var scheduleEnabled = false
     var scheduleDays: Set<Int> = [2, 3, 4, 5, 6]   // Calendar weekdays, 1 = Sunday
     var scheduleFrom = ClockTime(hour: 9, minute: 0)
     var scheduleTo = ClockTime(hour: 17, minute: 30)
 
-    var shortcut = Shortcut.lucidDefault
+    var shortcut = Shortcut.appDefault
     var launchAtLogin = false
-    /// On by hand when Lucid quit; restored at launch.
+    /// On by hand when Open Awake quit; restored at launch.
     var wasOn = false
 
-    /// The durations in the panel's segmented control, in minutes.
-    static let durations = [30, 60, 120, 240, 0]
     /// Seconds without real input before a nudge, and between nudges. Chat apps mark you
     /// away after about 5 minutes, so once a minute keeps well clear of that.
     static let nudgeEvery: TimeInterval = 60

@@ -1,9 +1,9 @@
 import AppKit
 import SwiftUI
 
-/// Lucid lives entirely in one menu-bar panel: no Dock icon, no windows.
+/// Open Awake lives entirely in one menu-bar panel: no Dock icon, no windows.
 @main
-struct LucidApp: App {
+struct OpenAwakeApp: App {
     @StateObject private var state = AppState.shared
 
     init() {
@@ -17,14 +17,9 @@ struct LucidApp: App {
         MenuBarExtra {
             PanelView().environmentObject(state)
         } label: {
-            HStack(spacing: 3) {
-                Image(systemName: state.isOn ? "moon.fill" : "moon")
-                    .opacity(state.isOn ? 1 : 0.5)
-                if let left = state.timeLeft {
-                    Text(left).monospacedDigit()
-                }
-            }
-            .accessibilityLabel(state.isOn ? "Lucid, on" : "Lucid, off")
+            Image(systemName: state.isOn ? "cup.and.saucer.fill" : "cup.and.saucer")
+                .opacity(state.isOn ? 1 : 0.5)
+                .accessibilityLabel(state.isOn ? "Open Awake, on" : "Open Awake, off")
         }
         .menuBarExtraStyle(.window)
     }
@@ -52,7 +47,7 @@ enum DesignPreview {
             if args.contains("light") { NSApp.appearance = NSAppearance(named: .aqua) }
             for page in pages {
                 let panel = GlassPanel(rootView: PanelView(initialPage: page).environmentObject(AppState.shared))
-                panel.title = "Lucid \(page)"
+                panel.title = "Open Awake \(page)"
                 panel.hasShadow = false   // keep captures to exactly what the app draws
                 panel.showUnderMenuBar()
             }

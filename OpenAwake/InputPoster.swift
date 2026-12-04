@@ -8,7 +8,7 @@ import IOKit.pwr_mgt
 /// the one `CGEventSource.secondsSinceLastEventType` reads. Only a real input event resets it
 /// (declaring user activity to power management doesn't), so a nudge posts a mouse-moved event
 /// *at the cursor's current position*: the pointer stays put. If the system ever ignores a
-/// zero-distance move, Lucid switches to a 1‑point move and back, posted back to back, which
+/// zero-distance move, Open Awake switches to a 1‑point move and back, posted back to back, which
 /// lands within a single frame. Posting events needs Accessibility.
 @MainActor
 enum InputPoster {
@@ -21,7 +21,7 @@ enum InputPoster {
 
     static var canPost: Bool { CGPreflightPostEventAccess() }
 
-    /// Shows the system prompt and adds Lucid to the Accessibility list.
+    /// Shows the system prompt and adds Open Awake to the Accessibility list.
     static func requestAccess() {
         if !canPost { CGRequestPostEventAccess() }
     }
@@ -29,7 +29,7 @@ enum InputPoster {
     static func nudge() {
         // Keeps the display awake and the screen from locking; doesn't fool chat apps by itself.
         var id: IOPMAssertionID = 0
-        IOPMAssertionDeclareUserActivity("Lucid" as CFString, kIOPMUserActiveLocal, &id)
+        IOPMAssertionDeclareUserActivity("Open Awake" as CFString, kIOPMUserActiveLocal, &id)
         guard canPost, let here = CGEvent(source: nil)?.location else { return }
         lastPosted = Date()
         if needsMicroMove {

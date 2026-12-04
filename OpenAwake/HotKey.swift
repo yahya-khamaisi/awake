@@ -7,7 +7,7 @@ struct Shortcut: Codable, Equatable {
     var carbonModifiers: Int
     var display: String
 
-    static let lucidDefault = Shortcut(keyCode: kVK_ANSI_L, carbonModifiers: cmdKey | controlKey, display: "⌃⌘L")
+    static let appDefault = Shortcut(keyCode: kVK_ANSI_L, carbonModifiers: cmdKey | controlKey, display: "⌃⌘L")
 
     init(keyCode: Int, carbonModifiers: Int, display: String) {
         self.keyCode = keyCode
@@ -53,7 +53,7 @@ final class HotKey {
             return noErr
         }, 1, &spec, Unmanaged.passUnretained(self).toOpaque(), &handler)
         RegisterEventHotKey(UInt32(keyCode), UInt32(modifiers),
-                            EventHotKeyID(signature: OSType(0x4C55_4344), id: id),
+                            EventHotKeyID(signature: OSType(0x4F50_4157), id: id),
                             GetApplicationEventTarget(), 0, &ref)
     }
 
